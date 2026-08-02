@@ -1,0 +1,20 @@
+TODO: CHOOSE AND INSERT A LICENSE.
+
+This project does not yet have a license. Until one is added, default copyright
+law applies and no reuse rights are granted.
+
+Suggested setup for a research project that publishes both code and data:
+
+  - Code (this repository): an OSI-approved open-source license such as MIT or
+    Apache-2.0.
+  - Dataset (published on Kaggle): a data license such as
+    Creative Commons Attribution 4.0 (CC BY 4.0), with attribution to the
+    underlying providers (USDA Forest Service, NOAA HRRR, gridMET, LANDFIRE,
+    US Census).
+
+Action required: replace the entire contents of this file with the full text of
+the chosen code license (e.g. https://opensource.org/license/mit), set the
+copyright holder and year, and state the dataset license in docs/DATASET.md and
+the Kaggle dataset card.
+
+Copyright (c) TODO-YEAR TODO-COPYRIGHT-HOLDER

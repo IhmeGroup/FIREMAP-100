@@ -1,0 +1,41 @@
+experiment_name: kaggle_smoke_test
+description: Quick single-fire smoke test against the Kaggle dataset
+
+# Trains on a single fire for a couple of epochs -- a fast end-to-end check.
+# On Kaggle this reads the attached dataset mount directly (quick, no download).
+# Off Kaggle it reads your local copy, so run `wildfire-fetch-data` first (or set
+# root_path to a local directory).
+data:
+  root_path: kaggle
+  incidents: [Monument]      # one fire with complete modalities
+  split_method: date
+  val_size: 0.2
+  test_size: 0.2
+  random_state: 42
+  batch_size: 2
+  num_workers: 4            # parallelize the per-file Kaggle downloads
+  clip_and_normalize: true
+  random_crop: true          # crop to 256 to keep CPU compute snappy
+  center_crop: true
+  crop_size: 256
+  enable_tiling: false
+  sample_size: 1024
+  use_cache: true
+  cache_size: 512
+
+model:
+  out_channels: 1
+  dropout_rate: 0.1
+  categorical_embedding_dim: 16
+
+training:
+  num_epochs: 2
+  learning_rate: 0.0001
+  pos_weight: auto
+  accumulation_steps: 1
+  polygon_loss_weight: 0.5
+  pm25_loss_weight: 0.5
+  training_manifest: null    # derived from the Kaggle dataset root
+  checkpoint_dir: checkpoints
+  log_dir: logs
+  device: null               # auto-detect (CUDA/MPS/CPU)

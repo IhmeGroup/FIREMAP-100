@@ -1,0 +1,33 @@
+# This CITATION.cff file describes how to cite this software and dataset.
+# Reference: https://citation-file-format.github.io/
+#
+# TODO: replace every TODO placeholder below with the real paper/author details,
+# then validate (e.g. `pipx run cffconvert --validate`).
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite the paper below."
+title: "TODO: Project / paper title"
+authors:
+  - family-names: "TODO-LastName"
+    given-names: "TODO-FirstName"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: "0.2.0"
+date-released: "TODO-YYYY-MM-DD"
+license: "TODO-SPDX-ID"   # e.g. MIT, Apache-2.0 (must match LICENSE)
+repository-code: "https://github.com/jacobhm98/deepfire-stanford"
+url: "https://www.kaggle.com/datasets/jacobhedenmalm/deepfire-wildfire-spread"
+keywords:
+  - wildfire
+  - fire-spread
+  - deep-learning
+  - remote-sensing
+  - geospatial
+preferred-citation:
+  type: article            # or "conference-paper"
+  title: "TODO: Paper title"
+  authors:
+    - family-names: "TODO-LastName"
+      given-names: "TODO-FirstName"
+  year: TODO-YEAR
+  # journal: "TODO journal/venue"
+  # doi: "TODO"
+  # url: "https://arxiv.org/abs/TODO"

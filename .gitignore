@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments / uv
+.venv/
+
+# Training / inference outputs
+checkpoints/
+logs/
+runs/
+inference_results/
+*.pt
+*.pth
+
+# Data (dataset is pulled from Kaggle, never committed). Anchored to the repo
+# root so package resource dirs (e.g. src/wildfire_spread/tables) are kept.
+/data/
+*.tif
+*.tiff
+
+# Local caches / editor
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deepfire-wildfire-spread"
+version = "0.1.0"
+description = "Deepfire × Stanford: multi-task CNN for next-day wildfire spread and PM2.5 smoke prediction from multimodal geospatial rasters."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+keywords = ["wildfire", "fire-spread", "deep-learning", "remote-sensing", "geospatial"]
+
+# Core training + evaluation. Kept lean so the base install works anywhere
+# (Kaggle GPU images, laptops). Heavier plotting / geo deps are opt-in below.
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "rasterio>=1.3",
+    "matplotlib>=3.8",
+    "tensorboard>=2.15",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "kagglehub>=0.3.4",
+]
+
+[project.optional-dependencies]
+# Rich figures + tiled-reassembly inference (wildfire_spread.viz.*).
+viz = [
+    "cartopy>=0.22",
+    "contextily>=1.5",
+    "geopandas>=1.0",
+    "shapely>=2.0",
+    "cmocean>=3.1",
+    "xyzservices>=2024.4",
+]
+# Read the dataset from a private GCS bucket instead of Kaggle.
+gcs = [
+    "google-cloud-storage>=2.14",
+    "python-dotenv>=1.0",
+]
+# Multi-core TPU training via the launcher. torch_xla often needs a matching
+# torch version and a custom index; install per the PyTorch/XLA docs if needed.
+tpu = [
+    "torch_xla>=2.2",
+]
+
+[project.scripts]
+wildfire-train = "wildfire_spread.training_loop:main"
+wildfire-evaluate = "wildfire_spread.inference:cli"
+wildfire-fetch-data = "wildfire_spread.fetch_data:main"
+
+[project.urls]
+Homepage = "https://github.com/jacobhm98/deepfire-stanford"
+Dataset = "https://www.kaggle.com/datasets/jacobhedenmalm/deepfire-wildfire-spread"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wildfire_spread"]
+
+[tool.uv]
+# Keep the resolver from trying to build torch_xla during a normal `uv sync`.
+# Install it explicitly with `uv sync --extra tpu` only when targeting TPUs.

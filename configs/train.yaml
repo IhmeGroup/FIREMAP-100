@@ -1,0 +1,78 @@
+experiment_name: wildfire_prediction_experiment
+description: Training configuration for wildfire spread prediction model
+created_at: null
+
+# Data loading and preprocessing configuration
+data:
+  # Source of truth for the dataset. "kaggle" uses the published Kaggle dataset
+  # (jacobhedenmalm/deepfire-wildfire-spread): the /kaggle/input mount when on
+  # Kaggle, otherwise a one-time bulk download (cached) read from local disk.
+  # May also be a local directory (e.g. from `wildfire-fetch-data`) or a gs://
+  # bucket.
+  root_path: kaggle
+  incidents: null  # null = use all incidents, or specify list: [Dixie, Creek, etc.]
+
+  # Train/val/test split configuration
+  split_method: date  # "date" or "incident"
+  val_size: 0.15
+  test_size: 0.15
+  random_state: 42  # IMPORTANT: Controls reproducible splits
+
+  # DataLoader settings
+  batch_size: 32
+  num_workers: 4
+
+  # Data preprocessing
+  clip_and_normalize: true  # Use predefined normalization values
+  random_crop: false  # Random crop during training
+  center_crop: false  # Center crop for eval/test
+  crop_size: null  # Crop size if cropping enabled (e.g., 256)
+
+  # Tiling configuration
+  enable_tiling: false
+  tile_size: 512
+  # Original geoTIFF size
+  sample_size: 1024
+
+  # Cache
+  use_cache: true
+  cache_size: 2000
+
+# Model architecture configuration
+model:
+  # Channel counts (auto-detected from data if null)
+  num_continuous_channels: null
+  num_categorical_channels: null
+  # out_channels must be 1 for multi-task training! Each task outputs a single
+  # channel independently!
+  out_channels: 1
+
+  # Model hyperparameters
+  dropout_rate: 0.1
+  categorical_embedding_dim: 16  # Embedding dimension for categorical features
+
+# Training configuration
+training:
+  # Training hyperparameters
+  num_epochs: 100
+  learning_rate: 0.0001
+  # Weight for positive class (fire pixels). Set to `auto` to automatically
+  # compute from training data
+  pos_weight: 3.0
+  accumulation_steps: 1  # Gradient accumulation steps
+
+  # Multi-task loss weights (should be non-negative, recommended to sum to 1.0)
+  polygon_loss_weight: 0.5  # Weight for fire spread prediction loss
+  pm25_loss_weight: 0.5      # Weight for PM2.5 prediction loss
+
+  # Training manifest. null derives it from the resolved data root
+  # (e.g. <kaggle root>/catalog/training_manifest.csv). Set a local path to override.
+  training_manifest: null
+  checkpoint_dir: checkpoints
+  log_dir: logs
+
+  # Resume training
+  resume_from: null  # Path to checkpoint to resume from (e.g., checkpoints/latest.pt)
+
+  # Device
+  device: null  # null = auto-detect, or specify "cuda", "mps", "cpu"
